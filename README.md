@@ -18,12 +18,6 @@ A scheduled GitHub Action runs a Python script that asks a **search API** for ne
 
 ## How it works
 
-```
-search API  ->  filter  ->  extract dates  ->  dedupe  ->  merge with last run  ->  docs/events.json  ->  GitHub Pages
- (31 queries)   (place +     (upcoming        (URL +        (keep until the                              (docs/index.html
-                 event       dates only)      fuzzy title)   event date passes)                           loads it)
-                 words)
-```
 
 1. **Search.** The script runs about 30 queries: site-targeted ones such as `site:lu.ma Kathmandu` and `site:linkedin.com/posts hackathon Kathmandu`, plus topic and place combinations such as `hackathon Kathmandu 2027`.
 2. **Filter.** A result is kept only if it mentions an event word (hackathon, meetup, summit and so on) and either a Nepal place name or "online/virtual".
